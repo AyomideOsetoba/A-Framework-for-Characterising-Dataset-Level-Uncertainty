@@ -1,0 +1,5 @@
+level,health,p_friedman,largest
+full,healthy,0.7788007830714049,"C2,C4,C4,C3"
+full,damaged,0.7788007830714049,"C4,C3,C2,C4"
+segmented,healthy,0.03877420783172202,"C4,C4,C4,C4"
+segmented,damaged,0.4723665527410149,"C3,C3,C2,C4"

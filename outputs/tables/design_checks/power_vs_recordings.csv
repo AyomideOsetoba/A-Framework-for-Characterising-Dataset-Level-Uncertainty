@@ -1,0 +1,16 @@
+n_recordings,m_over_sigma,exact,P_detect
+5,1.0,True,0.215
+5,1.5,True,0.441
+5,2.0,True,0.708
+8,1.0,True,0.386
+8,1.5,True,0.713
+8,2.0,True,0.936
+10,1.0,False,0.455
+10,1.5,False,0.816
+10,2.0,False,0.976
+15,1.0,False,0.635
+15,1.5,False,0.963
+15,2.0,False,0.997
+20,1.0,False,0.772
+20,1.5,False,0.987
+20,2.0,False,1.0

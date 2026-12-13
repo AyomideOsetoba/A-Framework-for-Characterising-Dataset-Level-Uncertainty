@@ -1,0 +1,9 @@
+level,health,quantity,median,q90,share,note
+full,healthy,|f2 - 2 f1| [Hz],3.885269169999958,8.641433716999964,0.0625,share within 0.5 Hz
+full,damaged,|f2 - 2 f1| [Hz],0.022888179999995373,0.9635925290000389,0.875,share within 0.5 Hz
+full,damaged/healthy,A1 session-mean ratio,19.714857459479347,,1.0,"min 12.60, max 23.71; share = damaged values above the largest healthy value"
+full,damaged/healthy,A2 session-mean ratio,2.9481910835425795,,1.0,"min 2.62, max 9.41; share = damaged values above the largest healthy value"
+segmented,healthy,|f2 - 2 f1| [Hz],4.8980712850000145,10.612106326999925,0.05125,share within 0.5 Hz
+segmented,damaged,|f2 - 2 f1| [Hz],0.3204345700000317,4.293823238000062,0.565,share within 0.5 Hz
+segmented,damaged/healthy,A1 session-mean ratio,9.9098308058027,,1.0,"min 7.33, max 12.23; share = damaged values above the largest healthy value"
+segmented,damaged/healthy,A2 session-mean ratio,2.387483420232542,,0.82125,"min 2.31, max 4.24; share = damaged values above the largest healthy value"

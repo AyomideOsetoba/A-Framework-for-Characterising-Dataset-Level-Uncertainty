@@ -1,0 +1,33 @@
+level,quantity,estimate,boot_lo,boot_hi,role,verdict
+full,Delta,0.17369000931909068,0.13063955548942313,0.19935221364898845,component,
+full,Delta_median,0.37634233013638757,0.3598036868857962,0.39906828210276846,component,
+full,Delta_mean,0.36425863239379186,0.34896461521349537,0.37943512270898605,component,
+full,between_max,0.44364238682462503,0.4349604429164046,0.4784637528284412,component,
+full,delta_healthy,0.019027787948984867,0.016134092123292604,0.04070479253770177,component,
+full,delta_healthy_median,0.007010663572873332,0.006062437366638155,0.0095023501906749,component,
+full,delta_healthy_mean,0.007742925425698423,0.006609278776187594,0.011864741824241761,component,
+full,delta_damaged,0.2517420955410783,0.22895926133965494,0.31002435976511233,component,
+full,delta_damaged_median,0.09477073368944222,0.08421048579601652,0.1089236269888907,component,
+full,delta_damaged_mean,0.09159572899696752,0.08698233011710867,0.11414817600519266,component,
+full,Delta_over_delta_healthy,9.12822918695376,3.569357065252392,11.262002689109268,task check: fault detection,negligible
+full,Delta_over_delta_healthy_median,53.68141349594715,39.39853603098683,63.526310949714784,task check: fault detection,negligible
+full,Delta_over_delta_healthy_mean,47.04405794544188,30.481776820632522,55.36302089827524,task check: fault detection,negligible
+full,Delta_over_delta_damaged,0.6899521867638884,0.42856731469974463,0.8518078883706269,sensitivity indicator: within damaged state (no severity separation available),
+full,Delta_over_delta_damaged_median,3.9710817410112904,3.459359055089585,4.533556751442951,sensitivity indicator: within damaged state (no severity separation available),
+full,Delta_over_delta_damaged_mean,3.9768080497055864,3.130516949746077,4.227594119136919,sensitivity indicator: within damaged state (no severity separation available),
+segmented,Delta,0.189448300363189,0.12485149769677761,0.234896395399068,component,
+segmented,Delta_median,0.39035720874068297,0.37968899173147763,0.4085637772683009,component,
+segmented,Delta_mean,0.3772807487247712,0.3656017176442426,0.38981863457576194,component,
+segmented,between_max,0.4614617301137763,0.45266016262678077,0.49638129055598273,component,
+segmented,delta_healthy,0.023684357560656434,0.0196646756739075,0.03386842351011912,component,
+segmented,delta_healthy_median,0.008615345130915617,0.008151029089972875,0.011436048056307997,component,
+segmented,delta_healthy_mean,0.009555662801102234,0.008822604976460998,0.012127594761145787,component,
+segmented,delta_damaged,0.2554616385936709,0.21703667000990967,0.33615412786209725,component,
+segmented,delta_damaged_median,0.07181676457374249,0.06648013735011518,0.09212937030694247,component,
+segmented,delta_damaged_mean,0.0932458880938881,0.08310244310290762,0.11173176874574135,component,
+segmented,Delta_over_delta_healthy,7.998878579585937,4.2566577562545485,10.659448052073627,task check: fault detection,negligible
+segmented,Delta_over_delta_healthy_median,45.30952652609482,34.1165963023894,48.680259881965746,task check: fault detection,negligible
+segmented,Delta_over_delta_healthy_mean,39.4824259266717,30.94151318203441,43.116454913110005,task check: fault detection,negligible
+segmented,Delta_over_delta_damaged,0.7415919721102212,0.37739004839180523,1.0643970548832176,sensitivity indicator: within damaged state (no severity separation available),
+segmented,Delta_over_delta_damaged_median,5.435460801633003,4.222615363804342,6.015443979544996,sensitivity indicator: within damaged state (no severity separation available),
+segmented,Delta_over_delta_damaged_mean,4.046084566698448,3.327769460720622,4.6112805972609445,sensitivity indicator: within damaged state (no severity separation available),

@@ -1,0 +1,12 @@
+item,value
+number of comparisons,48.0
+"detected, permutation p < 0.05",13.0
+expected by chance if no intervention had an effect (0.05 x 48),2.4000000000000004
+smallest attainable p-value (2 / number of relabellings),0.007936507936507936
+Bonferroni / first Holm threshold over all comparisons (0.05 / 48),0.0010416666666666667
+"detected after Holm, all 48",0.0
+"detected after Benjamini-Hochberg, all 48",0.0
+"detected after Holm, within each family of 12",0.0
+"detected after Benjamini-Hochberg, within each family of 12",2.0
+"E[D_Sigma_hat]/D_Sigma, n = 5 (Gaussian)",0.8308377426119606
+"E[D_Sigma_hat]/D_Sigma, n = 50 independent (Gaussian)",0.9871692616884795

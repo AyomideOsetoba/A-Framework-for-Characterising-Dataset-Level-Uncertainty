@@ -1,0 +1,9 @@
+level,health,harmonic,n_on_edge,n_peaks
+full,healthy,f1,0,80
+full,healthy,f2,0,80
+full,damaged,f1,0,80
+full,damaged,f2,0,80
+segmented,healthy,f1,43,800
+segmented,healthy,f2,51,800
+segmented,damaged,f1,0,800
+segmented,damaged,f2,18,800

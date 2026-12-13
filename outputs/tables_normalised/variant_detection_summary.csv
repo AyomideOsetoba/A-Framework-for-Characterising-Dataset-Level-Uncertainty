@@ -1,0 +1,6 @@
+health,level,comparisons,detected_unnormalised,detected_normalised,detected_both,median_rho_ratio
+damaged,full,12,3,2,2,0.8383625963077131
+damaged,segmented,12,3,2,2,0.9736750060289598
+healthy,full,12,6,3,3,0.7623247072807301
+healthy,segmented,12,7,6,6,0.4502791569526976
+all,all,48,19,13,13,0.7546994693427462

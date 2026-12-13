@@ -1,0 +1,4 @@
+family,family_size,n_families,raw,BH,BY,floor_values_needed,BH_by_level
+all 48,48,1,19,8,0,8,
+per signal length,24,2,19,9,0,4,"{'full': 0, 'segmented': 9}"
+per signal length and health state,12,4,19,11,0,2,

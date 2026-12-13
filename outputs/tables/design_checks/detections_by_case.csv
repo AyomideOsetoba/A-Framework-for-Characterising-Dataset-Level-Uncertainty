@@ -1,0 +1,5 @@
+case,interventions,detected_full,detected_segmented,detected_either,detected_both
+C2,8,3,4,4,3
+C3,8,3,2,3,2
+C4,8,3,4,4,3
+all,24,9,10,11,8

@@ -1,0 +1,11 @@
+spread,sd_ratio,n_recordings,shift,shift_sd,exact,n_rep,P_rho_sigma_gt_1,P_detect_S,P_detect_S_M
+isotropic,1.0,5,no shift,0.0,True,1000,0.361,0.047,0.059
+isotropic,1.0,5,long axis,1.5,True,1000,0.878,0.464,0.38
+isotropic,1.0,10,no shift,0.0,False,500,0.094,0.048,0.048
+isotropic,1.0,10,long axis,1.5,False,500,0.902,0.806,0.782
+elongated,4.9,5,no shift,0.0,True,1000,0.538,0.044,0.043
+elongated,4.9,5,long axis,1.5,True,1000,0.965,0.54,0.381
+elongated,4.9,5,short axis,1.5,True,1000,0.718,0.059,0.374
+elongated,4.9,10,no shift,0.0,False,500,0.3,0.036,0.042
+elongated,4.9,10,long axis,1.5,False,500,0.994,0.898,0.784
+elongated,4.9,10,short axis,1.5,False,500,0.562,0.072,0.796

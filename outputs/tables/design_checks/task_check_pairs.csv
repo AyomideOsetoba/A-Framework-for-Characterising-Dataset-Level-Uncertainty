@@ -1,0 +1,3 @@
+level,Delta,Delta_healthy_state,Delta_damaged_state,n_damaged_pairs,n_pairs_above_Delta,n_pairs_above_Delta_different_sessions,most_frequent_state,n_pairs_with_most_frequent_state,n_pairs_with_session_of_Delta_state,damaged_A1_C1_of_that_session,damaged_A1_of_Delta_state
+full,0.006409181821725143,T2-C4,T2-C3,120,14,14,T2-C3,10,14,0.0103982123372,0.00733783106246
+segmented,0.007563039918189759,T2-C4,T2-C3,120,10,10,T2-C3,8,9,0.013102641418321999,0.009441493286062
