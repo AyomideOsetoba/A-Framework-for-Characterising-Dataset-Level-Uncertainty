@@ -1,0 +1,43 @@
+section,description,value,unit
+4.2,Mean 1xBPFO frequency of the damaged bearing below its theoretical value,0.6632247158749465,Hz
+4.2,Same difference,0.24006396491654813,%
+4.2,Standard deviation of this frequency over all the recordings,0.15951072893471072,%
+4.4,Spacing of the frequency bins,0.011444091796875,Hz
+4.4,"Second harmonic within 0.5 Hz of twice the first, damaged bearing, full signals",87.5,%
+4.4,"Second harmonic within 0.5 Hz of twice the first, damaged bearing, segmented signals",56.49999999999999,%
+4.4,"Second harmonic within 0.5 Hz of twice the first, healthy bearing, full signals",6.25,%
+4.4,"Second harmonic within 0.5 Hz of twice the first, healthy bearing, segmented signals",5.125,%
+4.6,Largest mean of the raw signal relative to its RMS value,5.914852756974801,%
+5.1,"Smallest recording mean of A1, damaged bearing, T2C1, segmented signals",10.352146474509999,10^-3
+5.1,"Largest recording mean of A1, damaged bearing, T2C1, segmented signals",15.5617783337,10^-3
+5.1,"Largest D_Sigma divided by the smallest, damaged bearing, full signals",6.20957646663174,
+5.1,"Largest D_Sigma divided by the smallest, healthy bearing, full signals",3.992286325186632,
+5.1,"Largest D_Sigma divided by the smallest, damaged bearing, segmented signals",2.8842711862436836,
+5.1,"Largest D_Sigma divided by the smallest, healthy bearing, segmented signals",1.574150612939444,
+5.2.1,"p_C of A1, healthy bearing, full signals, mean of the raw signal removed",0.055271156615755386,
+5.2.1,"Mean A2 in T1 divided by the largest mean of the other test sessions, damaged bearing, full signals",2.6214457101274986,
+5.2.1,"Median A2/A1, damaged bearing, T1, full signals",0.3652728679823592,
+5.2.1,"Median A2/A1, damaged bearing, T2, full signals",0.16871948092116248,
+5.2.1,"Median A2/A1, damaged bearing, T3, full signals",0.12122321690656593,
+5.2.1,"Median A2/A1, damaged bearing, T4, full signals",0.09146925580317003,
+5.2.3,"First F-test of the mean square, healthy bearing (before the adjustment)",5.533689158541398e-07,
+5.2.3,"Second F-test of the mean square, healthy bearing (before the adjustment)",0.13075185559459895,
+5.2.3,"First F-test of the mean square, damaged bearing (before the adjustment)",0.00040617868967424413,
+5.2.3,"Second F-test of the mean square, damaged bearing (before the adjustment)",0.23701372005520385,
+Appendix C,Smallest change of the mean square relative to the reference case,-21.249114473114727,%
+Appendix C,Largest change of the mean square relative to the reference case,60.41034996197334,%
+5.3,"Smallest centroid A1, healthy bearing, full signals",0.5373679688840001,10^-3
+5.3,"Largest centroid A1, healthy bearing, full signals",1.107159672544,10^-3
+5.3,"Smallest centroid A1, damaged bearing, full signals",7.33783106246,10^-3
+5.3,"Largest centroid A1, damaged bearing, full signals",18.413204784199998,10^-3
+5.3,"Smallest centroid A1, healthy bearing, segmented signals",1.4172118447842,10^-3
+5.3,"Largest centroid A1, healthy bearing, segmented signals",2.149816899838,10^-3
+5.3,"Smallest centroid A1, damaged bearing, segmented signals",9.441493286061998,10^-3
+5.3,"Largest centroid A1, damaged bearing, segmented signals",21.475308447440003,10^-3
+5.3,Segments of the damaged bearing with A2 within the range of the healthy bearing,143.0,of 800
+5.3,Damaged observations with A1 within the range of the healthy bearing,0.0,
+5.3,Mean square of the damaged bearing divided by that of the healthy bearing,1.922882300971543,
+5.3,"delta_damaged, full signals (between T2C3 and T3C1)",110.75774505009447,10^-4
+5.3,"Twice delta_damaged divided by Delta, full signals",3.456221031978216,
+5.3,"delta_damaged, segmented signals (between T2C3 and T3C4)",120.40183998789918,10^-4
+5.3,"Twice delta_damaged divided by Delta, segmented signals",3.18395357661203,

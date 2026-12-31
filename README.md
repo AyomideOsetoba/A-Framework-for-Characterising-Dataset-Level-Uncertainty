@@ -1,168 +1,131 @@
 # A Framework for Characterising Dataset-Level Uncertainty in Experimental Condition-Monitoring Datasets: A Rolling-Element Bearing Case Study
 
-This repository contains the code and the feature tables of the paper
+This repository contains the code, the computed features and the figures of the paper
 
-> Ayomide D. Osetoba, Stephan Schmidt and Daniel N. Wilke, "A Framework for Characterising
-> Dataset-Level Uncertainty in Experimental Condition-Monitoring Datasets: A Rolling-Element Bearing
-> Case Study", *Journal of Dynamics, Monitoring and Diagnostics*.
+> Ayomide D. Osetoba, Stephan Schmidt and Daniel N. Wilke, "A Framework for Characterising Dataset-Level Uncertainty in Experimental Condition-Monitoring Datasets: A Rolling-Element Bearing Case Study", submitted to the *Journal of Dynamics, Monitoring and Diagnostics*.
 
-Experimental condition-monitoring datasets contain dataset-level uncertainty: the variation in the
-recorded data that comes from how the data were generated, and not from the health of the machine.
-The paper proposes a four-stage framework to characterise this uncertainty from repeated
-measurements, controlled interventions and repeated test sessions, and demonstrates it on a
-rolling-element bearing dataset. The code in this repository carries out the case study of the
-paper: it extracts squared envelope spectrum (SES) features from the raw vibration recordings,
-computes the feature-space indicators with their statistical assessment and the task check, and
-produces the data figures and tables of the paper and of its supplementary material.
+Dataset-level uncertainty is the variation in the recorded data, and in the diagnostic features computed from these data, for an unchanged health state (e.g., after a machine is reassembled). This uncertainty is generally not considered, although it could affect the conclusions drawn from an experimental dataset. The paper proposes a framework for characterising this uncertainty in four stages, namely experimental design, feature computation, quantification and assessment. The framework tests whether the differences between assemblies are statistically significant and assesses whether the uncertainty is negligible, ambiguous or influential for the diagnostic task. It is demonstrated on a dataset of a healthy and a damaged rolling-element bearing, and the code in this repository reproduces the results of this case study.
 
-## Repository contents
+## Contents
 
 | File or folder | Content |
 |---|---|
-| `uncertainty_core.py` | All classes: configuration, data loading, signal processing, indicators, statistics and plotting |
-| `01_extract_features.ipynb` | Feature extraction from the raw recordings and peak-verification figures |
-| `02_analysis.ipynb` | Indicators, bootstrap, jackknife and permutation test, variance components and global test, task check, normalised features and the checks of the supplementary material |
-| `03_paper_figures.ipynb` | Data figures of the paper and of the supplementary material, from the saved tables |
-| `outputs/features/` | Feature tables of the case study (160 full-signal rows and 1600 segment rows) |
-| `outputs/tables/` | Result tables of the unnormalised features; `design_checks/` holds the checks of Supplementary Section S6 |
-| `outputs/tables_normalised/` | Result tables of the normalised features (SES divided by the mean square of the signal) |
-| `outputs/figures/` | Data figures (PNG, and PDF where used in the paper) |
-| `outputs/peak_verification/` | SES of every recording with the selected 1×BPFO and 2×BPFO peaks |
+| `uncertainty_core.py` | Code of the four stages, the additional checks and the figures |
+| `01_extract_features.ipynb` | Stage 2, computes the features from the raw recordings |
+| `02_analysis.ipynb` | Stages 3 and 4, computes all the tables and the values given in the text |
+| `03_paper_figures.ipynb` | Draws Figs. 5 to 11 |
+| `outputs/features/` | Features of the 160 full signals and the 1600 segments, and the spectra of Fig. 5 |
+| `outputs/features_mean_removed/` | Same features, computed after the mean of the raw signal is removed |
+| `outputs/tables/` | Results of the paper |
+| `outputs/figures/` | Figures of the paper, and the same feature-space figures for the other test sessions |
+| `outputs/peak_verification/` | Squared envelope spectrum of every recording with the selected peaks |
 | `requirements.txt` | Python packages |
+| `LICENSE` | Licence of the code |
 
-## Case-study dataset
+## How to reproduce the results
 
-The dataset was recorded on the bearing test bench of the Centre for Asset Integrity Management
-(C-AIM) at the University of Pretoria, with a Timken 32005X-90KB3 tapered roller bearing as the
-target bearing (Section 3 of the paper). Two health states were tested: a healthy bearing and a
-bearing with a seeded outer-race fault. Each health state was tested in four test sessions (T1 to
-T4) on different days, and each session contains four intervention cases (C1 to C4) with five
-recordings each (R1 to R5). Each recording lasts 10 s and was sampled at 48 kHz at a nominal shaft
-speed of 2000 rpm. An assembly state is one intervention case within one test session, so each
-health state has 16 assembly states and 80 recordings.
-
-| Case | Intervention |
-|---|---|
-| C1 | Baseline: recorded after installation of the target bearing, before any intervention |
-| C2 | Preload removal and refitting: the preload was removed, a visual inspection was made and the preload was refitted, without removing the bearing |
-| C3 | Inner race removal and refitting: the preload and the inner race, with the rolling elements, were removed and refitted, while the outer race stayed in the housing |
-| C4 | Full bearing removal and refitting: the preload and the complete bearing were removed and refitted |
-
-Within a session, the cases were carried out in the order C1 to C4, so each intervention was applied
-to the assembly left by the previous case.
-
-The feature tables in `outputs/features/` contain everything needed to reproduce the results of the
-paper. The raw recordings are not part of this repository. `01_extract_features.ipynb` reads them
-from the folder layout below, with one Excel file per recording and the analysed $x$-axis signal in
-the `X - Axis` column, from row 50 of the sheet:
-
-```
-<DATA_ROOT>/
-    Healthy/  Test 1 ... Test 4/  Baseline | Visual | No Outerrace | Outerrace /  Test 1.xlsx ... Test 5.xlsx
-    Damage/   Test 1 ... Test 4/  Baseline | Visual | No Outerrace | Outerrace /  Test 1.xlsx ... Test 5.xlsx
-```
-
-The folders `Baseline`, `Visual`, `No Outerrace` and `Outerrace` hold the cases C1, C2, C3 and C4,
-and the files `Test 1.xlsx` to `Test 5.xlsx` the recordings R1 to R5.
-
-## Reproducing the results
-
-The code was written for Python 3.10 or later. The packages are listed in `requirements.txt`:
+The code requires Python 3.10 or later. The packages are installed using
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The results are produced in three steps, and all outputs are written to `outputs/`:
+The notebooks `02_analysis.ipynb` and `03_paper_figures.ipynb` can then be run in any order, because the features are included in `outputs/features/`. The raw recordings are only needed for `01_extract_features.ipynb` and are not part of this repository. Every analysis with random numbers has a fixed seed, so the results are the same as those in the paper each time the notebooks are run.
 
-1. `01_extract_features.ipynb` reads the raw recordings and writes the feature tables and the
-   peak-verification figures. This is the only step that needs the raw data. Since the feature
-   tables are included in `outputs/features/`, the next two steps can be run without it.
-2. `02_analysis.ipynb` computes every indicator, test and check from the feature tables and writes
-   the result tables.
-3. `03_paper_figures.ipynb` produces the data figures from the feature and result tables.
+## Dataset
 
-The random seed of every resampling and synthetic analysis is fixed in the `Config` class, so a
-run reproduces the numbers of the paper.
+The dataset was recorded on the bearing test bench of the Centre for Asset Integrity Management at the University of Pretoria, using tapered roller bearings (Timken 32005X-90KB3). It contains recordings of a healthy bearing and of a bearing with a seeded outer-race fault. The nominal shaft speed was 2000 rpm, and each recording lasts 10 s and was sampled at 48 kHz.
 
-## Figures and tables of the paper
+Each bearing was tested in four test sessions ($T_1$ to $T_4$). A test session starts from a new assembly and consists of four cases, which were always applied in the same order. Five recordings ($R_1$ to $R_5$) were acquired for each case, which gives 80 recordings for each bearing.
 
-| Item in the paper | Notebook | Output |
+| Case | Description | Folder of the raw recordings |
 |---|---|---|
-| Fig. 5, SES with the selected peaks | 01 | `peak_verification/peaks_{healthy,damaged}_T2_C1_R1_full.png` |
-| Figs. 6 and 7, spread within each assembly state of session T2 | 03 | `figures/fig_within_case_*_T2_C*.pdf` |
-| Fig. 8, covariance dispersion of every assembly state | 03 | `figures/fig_heatmap_D_sigma_*.png` |
-| Fig. 9, covariance against convex-hull dispersion | 03 | `figures/fig_dispersion_comparison.pdf` |
-| Fig. 10, centroid shift across the cases of session T2 | 03 | `figures/fig_across_case_*_T2_*.pdf` |
-| Fig. 11, centroid shift of every intervention | 03 | `figures/fig_heatmap_S_*.png` |
-| Fig. 12, effect size with bootstrap intervals | 03 | `figures/fig_rho_sigma_intervals_grid.pdf` |
-| Fig. 13, assembly-state centroids used in the task check | 03 | `figures/fig_cluster_map_*.pdf` |
-| Table 2, detected centroid shifts | 02 | `tables/inference.csv`, `tables_normalised/inference.csv` |
-| Table 3, variance components and global test | 02 | `tables/variance_components.csv`, `tables/global_test.csv` |
-| Table 4, task check | 02 | `tables/task_check.csv` |
-| Fig. S1 and Table S1, screening threshold | 02, 03 | `tables/screening_sweep.csv`, `tables/screening_summary.csv`, `figures/fig_S_screening_sweep_*.pdf` |
-| Figs. S2 and S3 and Table S2, synthetic checks | 02, 03 | `tables/synthetic_check*.csv`, `tables/design_checks/synthetic_elongated.csv`, `figures/fig_S_calibration*.pdf` |
-| Fig. S4, sample-size effect on the hull dispersion | 02, 03 | `tables/sample_size_check.csv`, `figures/fig_subsample_*.pdf` |
-| Fig. S5, jackknife intervals of the hull dispersion | 02, 03 | `tables/inference.csv`, `figures/fig_interval_D_hull_*.pdf` |
-| Fig. S6 and Table S3, normalised features | 02, 03 | `tables_normalised/`, `figures/fig_variant_comparison_rho_sigma.pdf` |
-| Tables S4 and S5 and Supplementary Section S6, design checks | 02 | `tables/design_checks/` |
+| $C_1$ | Reference case, recorded after the bearing was removed and refitted | `Baseline` |
+| $C_2$ | Preload removed and refitted, without moving the bearing | `Visual` |
+| $C_3$ | Preload and inner race removed and refitted | `No Outerrace` |
+| $C_4$ | Preload and full bearing removed and refitted | `Outerrace` |
 
-Figs. 1 to 3 are schematic figures and Fig. 4 shows photographs of the test bench; they are not
-produced by the code. Table 1 lists the characteristic frequencies of the bearing.
+An assembly state is one case within one test session (e.g., $T_1C_2$), so each bearing has 16 assembly states. As the interventions were applied in a fixed order, $C_3$ and $C_4$ also include the effects of the earlier interventions.
 
-## Processing settings
+The raw recordings are Excel files with the following folder structure, where the test sessions and the recordings are both numbered as `Test`. The $x$-axis signal is in the column `X - Axis`.
 
-| Setting | Value |
+```
+<folder of the raw recordings>/
+    Healthy/  Test 1 ... Test 4/  Baseline, Visual, No Outerrace, Outerrace/  Test 1.xlsx ... Test 5.xlsx
+    Damage/   Test 1 ... Test 4/  Baseline, Visual, No Outerrace, Outerrace/  Test 1.xlsx ... Test 5.xlsx
+```
+
+### Feature tables
+
+Each row of a feature table is one observation, which is a full signal (10 s) or a segment (1 s).
+
+| Column | Content |
 |---|---|
-| Envelope | Squared envelope from the analytic signal (Hilbert transform), mean removed |
-| Spectrum | FFT with $N_{\mathrm{FFT}}=2^{22}$ points, no window, one-sided and scaled by $2/N$, with $N$ the number of samples |
-| Fault frequency | BPFO = 276.27 Hz at the nominal shaft speed of 2000 rpm |
-| Features | $A_1$ and $A_2$, the largest SES values within ±5 Hz of 1×BPFO and 2×BPFO |
-| Signal lengths | Full 10 s recording, and ten non-overlapping 1 s segments |
-| Normalised features | $A_1$ and $A_2$ divided by the mean square $\mathrm{RMS}^2$ of the analysed signal or segment |
-| Hull screening | Points beyond 85% of the largest distance from the centroid are removed before the convex hull is computed, for the segmented sets only |
+| `bearing`, `test_session`, `case`, `recording`, `segment` | Position of the observation in the dataset |
+| `A1`, `A2` | Amplitudes of the squared envelope spectrum at 1×BPFO and 2×BPFO, in (m/s²)² |
+| `f1`, `f2` | Frequencies of the selected peaks, in Hz |
+| `mean_square` | Mean square of the signal, in (m/s²)² |
+| `mean_value` | Mean of the raw signal, in m/s² |
 
-All settings are defined in the `Config` class of `uncertainty_core.py`.
+The features `A1` and `A2` are unnormalised. The normalised features are obtained by dividing them by `mean_square`, which removes the effect of the overall vibration level.
 
-## Indicators
+## Analysis parameters
 
-| Symbol | Definition |
-|---|---|
-| $D_{\mathrm{hull}}$ | Convex-hull dispersion, the square root of the area of the convex hull of a set of feature points |
-| $D_\Sigma$ | Covariance dispersion, $(\det\hat\Sigma)^{1/4}$ of the sample covariance of a set |
-| $S$ | Centroid shift, the distance between the centroids of case $C_j$ and of C1 in the same test session |
-| $S_M$ | Mahalanobis centroid shift, the same distance measured with the pooled covariance of C1 and $C_j$ |
-| $\rho_\Sigma$ | Effect size, $S/D_{\Sigma,\mathrm{pool}}$, with the pooled covariance of C1 and $C_j$ |
-| $s_r$, $s_I$ | Repeatability and intermediate precision standard deviations (ISO 5725) |
-| $\Delta/\delta$ | Task check: separation of the healthy and damaged assembly-state centres relative to the largest distance between two centres of the same health state |
+The parameters are defined in the class `Config` of `uncertainty_core.py`.
 
-Whole recordings are the unit of repetition in the bootstrap and in the exact permutation test, also
-for the segmented signals.
+| Parameter | Choice | Reason |
+|---|---|---|
+| Signal length | 10 s (full signal) and 1 s (segments) | Shows its effect on the results |
+| Fast Fourier transform | $2^{22}$ points with zero-padding, no window | Error in the peak amplitudes below 1%, and narrowest peaks for a given signal length |
+| Search bands | ±5 Hz around 276.27 Hz and 552.54 Hz | Allow for speed fluctuations and slip, and exclude the shaft harmonics |
+| Significance level | 0.05 | Commonly used value |
+| Permutation test | All 252 divisions of the recordings | All divisions can be evaluated (exact test) |
+| Multiple testing | Benjamini-Hochberg procedure | The Bonferroni threshold cannot be reached |
+| Bootstrap | 2000 resamples of whole recordings | Same outcome when the bootstrap is repeated |
+| Margin ($\tau$) | 2 | The largest difference between the healthy assembly states should not reach the midpoint between the two bearings |
+
+The recording is the unit of repetition in all the statistical tests, also for the segmented signals, because the segments of the same recording are not independent.
+
+## Where to find each result
+
+| Result in the paper | Notebook | File |
+|---|---|---|
+| Fig. 5 | 01 and 03 | `outputs/figures/peaks_*_T2_C1_R1_full.png` |
+| Figs. 6 and 7 | 03 | `outputs/figures/fig_within_case_*_T2_*` |
+| Fig. 8 | 03 | `outputs/figures/fig_heatmap_D_sigma_*` |
+| Fig. 9 | 03 | `outputs/figures/fig_across_case_*_T2_*` |
+| Fig. 10 | 03 | `outputs/figures/fig_heatmap_S_*` |
+| Fig. 11 | 03 | `outputs/figures/fig_cluster_map_*` |
+| Tables 3 and C.1 | 02 | `outputs/tables/variance_components.csv` |
+| Table 4 | 02 | `outputs/tables/permutation_test.csv` |
+| Table 5 | 02 | `outputs/tables/task_requirement.csv` |
+| Table A.1 | 02 | `outputs/tables/indicators.csv` |
+| Table B.1 | 02 | `outputs/tables/check_test_sessions.csv` |
+| Table B.2 | 02 | `outputs/tables/check_synthetic_data.csv` |
+| Other results of Appendix B | 02 | `outputs/tables/check_nested_model.csv`, `outputs/tables/check_normal_effects.csv` |
+| Other values given in the text | 02 | `outputs/tables/values_in_text.csv` |
+
+Figs. 1 to 4 are drawings and photographs, and Tables 1 and 2 list the bearing frequencies and the analysis parameters. They are not produced by the code.
 
 ## Citation
 
-If you use this code or the feature tables, please cite the paper:
+Please cite the paper if you use the code or the features.
 
 ```bibtex
-@article{Osetoba_DatasetLevelUncertainty,
-  author  = {Osetoba, Ayomide D. and Schmidt, Stephan and Wilke, Daniel N.},
-  title   = {A Framework for Characterising Dataset-Level Uncertainty in Experimental
-             Condition-Monitoring Datasets: A Rolling-Element Bearing Case Study},
-  journal = {Journal of Dynamics, Monitoring and Diagnostics},
-  year    = {},
-  doi     = {}
+@unpublished{Osetoba_DatasetLevelUncertainty,
+  author = {Osetoba, Ayomide D. and Schmidt, Stephan and Wilke, Daniel N.},
+  title  = {A Framework for Characterising Dataset-Level Uncertainty in Experimental
+            Condition-Monitoring Datasets: A Rolling-Element Bearing Case Study},
+  note   = {Submitted to the Journal of Dynamics, Monitoring and Diagnostics}
 }
 ```
 
-The year, volume and DOI will be added on publication.
+This entry will be updated with the year, volume and DOI after publication.
 
-<!--
 ## Licence
 
-The code is released under the MIT licence; see `LICENSE`.
--->
+The code is released under the MIT licence (see `LICENSE`).
 
 ## Contact
 
-Ayomide D. Osetoba, Centre for Asset Integrity Management, Department of Mechanical and Aeronautical
-Engineering, University of Pretoria (ayomide.osetoba@tuks.co.za).
+Ayomide D. Osetoba, Centre for Asset Integrity Management, Department of Mechanical and Aeronautical Engineering, University of Pretoria (ayomide.osetoba@tuks.co.za)
